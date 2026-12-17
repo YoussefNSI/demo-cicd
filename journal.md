@@ -4,6 +4,10 @@
 
 | Run     | Heure | Durée | Lien du run |
 | ------- | ----- | ----- | ----------- |
-| prévu   |       |       | —           |
-| 1er run |       |       |             |
-| 2e run  |       |       |             |
+| prévu   | /      | 20s      | /           |
+| 1er run | 09:27:42      | 22s      | https://github.com/YoussefNSI/demo-cicd/actions/runs/50008833138/attempts/2            |
+| 2e run  | 09:40:29      | 19s      | https://github.com/YoussefNSI/demo-cicd/actions/runs/50008833138/attempts/3            |
+
+- 1er run (setup-java) : `maven cache is not found`
+- 2e run (setup-java) : `Cache hit for: setup-java-Linux-x64-maven-d487742443d557c93d7fb93a80484cbf4450c57ce808688bc68ea41629cddc6f`
+- Cause : le 1er run n'avait pas de cache, il a téléchargé les dépendances et l'étape Post de setup-java a sauvegardé `~/.m2` ; le 2e run (même `pom.xml`, donc même clé) l'a restauré. Gain de 3 s seulement : le projet a peu de dépendances et le cache ne pèse que 23 Mo.
