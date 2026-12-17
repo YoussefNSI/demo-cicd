@@ -11,3 +11,8 @@
 - 1er run (setup-java) : `maven cache is not found`
 - 2e run (setup-java) : `Cache hit for: setup-java-Linux-x64-maven-d487742443d557c93d7fb93a80484cbf4450c57ce808688bc68ea41629cddc6f`
 - Cause : le 1er run n'avait pas de cache, il a téléchargé les dépendances et l'étape Post de setup-java a sauvegardé `~/.m2` ; le 2e run (même `pom.xml`, donc même clé) l'a restauré. Gain de 3 s seulement : le projet a peu de dépendances et le cache ne pèse que 23 Mo.
+
+### Étape 7 - Matrice et release 25
+
+- Prédiction (14:03, avant le push) : `build (21)` ne passera pas, `build (25)` compilera encore.
+- Erreur exacte de la branche qui échoue : …
