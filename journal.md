@@ -17,3 +17,9 @@
 - Prédiction (14:03, avant le push) : `build (21)` ne passera pas, `build (25)` compilera encore.
 - Résultat : prédiction correcte, `build (21)` rouge, `build (25)` vert.
 - Erreur exacte de `build (21)` : `[ERROR] Failed to execute goal org.apache.maven.plugins:maven-compiler-plugin:3.15.0:compile (default-compile) on project demo-cicd: Fatal error compiling: error: release version 25 not supported -> [Help 1]`
+
+### Étape 10 - Upload sans fichier
+
+- Prédiction (14:48, avant le push) : `build (25)` sera vert, et le run ne contiendra aucun artifact.
+- Ligne affichée par l'étape d'upload : …
+- Risque : un job vert sans artifact est un faux positif ; l'erreur ne se verra qu'en aval (Docker, déploiement), loin de sa cause. `if-no-files-found: error` la fait échouer tout de suite.
