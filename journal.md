@@ -24,3 +24,5 @@
 - Résultat : prédiction correcte, job vert, 0 artifact dans le run.
 - Ligne affichée par l'étape d'upload : `Warning: No files were found with the provided path: dossier-inexistant.. No artifacts will be uploaded.`
 - Risque : un job vert sans artifact est un faux positif ; l'erreur ne se verra qu'en aval (Docker, déploiement), loin de sa cause. `if-no-files-found: error` la fait échouer tout de suite.
+
+test
