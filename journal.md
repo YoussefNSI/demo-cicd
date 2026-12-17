@@ -15,4 +15,5 @@
 ### Étape 7 - Matrice et release 25
 
 - Prédiction (14:03, avant le push) : `build (21)` ne passera pas, `build (25)` compilera encore.
-- Erreur exacte de la branche qui échoue : …
+- Résultat : prédiction correcte, `build (21)` rouge, `build (25)` vert.
+- Erreur exacte de `build (21)` : `[ERROR] Failed to execute goal org.apache.maven.plugins:maven-compiler-plugin:3.15.0:compile (default-compile) on project demo-cicd: Fatal error compiling: error: release version 25 not supported -> [Help 1]`
